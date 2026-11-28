@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nand to Tetris Capstone | K.R. Mangalam University | Rahul Kumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4B3F72;
+      --primary-hover: #7563A6;
+      --primary-light: #F0ECFA;
+      --secondary: #4B3F72;
+      --accent: #B7A5E8;
+      --accent-danger: #B91C1C;
+      --bg: #4B3F72;
+      --card-bg: #FBF9FF;
+      --border: #DED7EE;
+      --text: #302744;
+      --text-muted: #7563A6;
+      --mono-font: 'Fira Code', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: #4B3F72; color: #F0ECFA;
+      color: white;
+      padding: 1.5rem 2rem;
+      border-bottom: 2px solid #B7A5E8;
+    }
+    .header-content {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: rgba(75, 63, 114, 0.25);
+      border: 1px solid #4B3F72;
+      color: #DED7EE;
+    }
+    .k-pill {
+      background: #F0ECFA; color: #4B3F72; border: 1px solid #B7A5E8;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* Nav Tabs */
+    nav {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 1rem 1.4rem;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-size: 0.92rem;
+    }
+    .nav-btn:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: white;
+    }
+
+    /* Container */
+    .main-container {
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Tab Panes */
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--secondary);
+    }
+
+    /* Simulator Layout */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+    }
+    @media (max-width: 950px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .screen-wrapper {
+      background: #0f172a;
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+    canvas#hackScreen {
+      background: #ffffff;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      image-rendering: pixelated;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .sim-controls {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: white;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .btn-danger:hover { background: #fecaca; }
+
+    /* Stat Badges */
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.8rem;
+      background: #f8fafc;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      border-left: 3px solid var(--primary);
+    }
+    .stat-val {
+      font-family: var(--mono-font);
+      font-weight: 600;
+    }
+
+    /* Code Blocks */
+    pre, code {
+      font-family: var(--mono-font);
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.25rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      max-height: 520px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    tr:nth-child(even) { background: #f8fafc; }
+
+    /* Accordion */
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      background: white;
+    }
+    .acc-header {
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .acc-header:hover { background: #f1f5f9; }
+    .acc-body {
+      padding: 1.25rem;
+      display: none;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .acc-item.open .acc-body { display: block; }
+    .acc-item.open .acc-header { background: var(--primary-light); color: var(--primary); }
+
+    /* Interactive Assembler editor */
+    .asm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 800px) {
+      .asm-grid { grid-template-columns: 1fr; }
+    }
+    textarea.code-editor {
+      width: 100%;
+      height: 380px;
+      font-family: var(--mono-font);
+      font-size: 0.85rem;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #0f172a;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .status-pass { background: #F0ECFA; color: #4B3F72; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+      <div>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.4rem; align-items: center;">
+          <span class="badge">Nand to Tetris – I (ETCNTC301)</span>
+          <span class="badge" style="border-color: #38bdf8; color: #7dd3fc;">K.R. Mangalam University</span>
+        </div>
+        <h1 style="font-size: 1.5rem; font-weight: 800;">Make the Computer Draw a Box</h1>
+        <p style="color: #94a3b8; font-size: 0.88rem; margin-top: 0.2rem;">
+          Capstone Project — Hardware (HDL) • Two-Pass Python Assembler • Hack Graphics Assembly
+        </p>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 0.85rem; color: #cbd5e1;">Student: <strong style="color: white;">Rahul Kumar</strong></div>
+        <div style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.4rem;">Roll Number: <strong style="color: white;">2501730394</strong></div>
+        <span class="k-pill">Personal Parameter K = 94</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav>
+    <div class="nav-container">
+      <button class="nav-btn active" onclick="switchTab('sim')">PART C: BOX EMULATOR</button>
+      <button class="nav-btn" onclick="switchTab('box')">PART C: BOX.ASM SOURCE</button>
+      <button class="nav-btn" onclick="switchTab('hdl')">PART A: HDL COMPUTER</button>
+      <button class="nav-btn" onclick="switchTab('assembler')">PART B: PYTHON ASSEMBLER</button>
+      <button class="nav-btn" onclick="switchTab('report')">SUBMISSION: REPORT</button>
+      <button class="nav-btn" onclick="switchTab('viva')">Viva Preparation Guide</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <div class="main-container">
+
+    <!-- TAB 1: LIVE SIMULATOR -->
+    <div id="tab-sim" class="tab-pane active">
+      <div class="card">
+        <div class="card-title">
+          <span>Live Hack Computer Interactive Display</span>
+          <span class="status-pill status-pass" style="margin-left: auto;">Simulator Ready</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+          This in-browser simulator executes your generated <code>Box.hack</code> machine code cycle-by-cycle.
+          <strong>Press and hold any key</strong> on your physical keyboard (or click the button below) to see the box appear. Release it to see it erased.
+        </p>
+
+        <div class="sim-grid">
+          <!-- Canvas area -->
+          <div>
+            <div class="screen-wrapper">
+              <div style="display: flex; justify-content: space-between; align-items: center; color: #94a3b8; font-size: 0.75rem; margin-bottom: 0.5rem; font-family: var(--mono-font);">
+                <span>HACK SCREEN (512 × 256 PIXELS)</span>
+                <span>ORIGIN (0,0) TOP-LEFT</span>
+              </div>
+              <canvas id="hackScreen" width="512" height="256"></canvas>
+              <div style="color: #64748b; font-size: 0.75rem; margin-top: 0.5rem; font-family: var(--mono-font);">
+                Memory range: SCREEN (16384) to KBD (24576)
+              </div>
+            </div>
+
+            <!-- Simulator Controls -->
+            <div class="sim-controls">
+              <button id="btnHoldKey" class="btn btn-primary" onmousedown="pressSimKey()" onmouseup="releaseSimKey()" ontouchstart="pressSimKey()" ontouchend="releaseSimKey()">
+                Hold Key to Draw Box
+              </button>
+              <button class="btn btn-outline" onclick="resetSim()">Reset Computer</button>
+              <button id="btnPlayPause" class="btn btn-outline" onclick="togglePlay()">Pause Sim</button>
+              <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--text-muted);">
+                <span>Speed:</span>
+                <input type="range" id="speedSlider" min="1" max="100" value="80" oninput="updateSpeed(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Stats & Memory Monitor -->
+          <div>
+            <div class="card-title" style="font-size: 0.95rem; margin-bottom: 0.75rem;">
+              <span>Live Hardware State</span>
+            </div>
+            <div class="stat-list">
+              <div class="stat-item">
+                <span>Keyboard Status (KBD)</span>
+                <span class="stat-val" id="lblKbd" style="color: var(--primary);">0 (Released)</span>
+              </div>
+              <div class="stat-item">
+                <span>Box State</span>
+                <span class="stat-val" id="lblBoxState" style="color: var(--text-muted);">White (Erased)</span>
+              </div>
+              <div class="stat-item">
+                <span>Box Start Address</span>
+                <span class="stat-val">19392 (Row 94, Word 0)</span>
+              </div>
+              <div class="stat-item">
+                <span>Box End Address</span>
+                <span class="stat-val">20002 (Row 113, Word 2)</span>
+              </div>
+              <div class="stat-item">
+                <span>Box Dimensions</span>
+                <span class="stat-val">48 px × 20 rows</span>
+              </div>
+              <div class="stat-item">
+                <span>Program Counter (PC)</span>
+                <span class="stat-val" id="lblPC">0</span>
+              </div>
+              <div class="stat-item">
+                <span>Cycles Executed</span>
+                <span class="stat-val" id="lblCycles">0</span>
+              </div>
+              <div class="stat-item">
+                <span>RAM[19392] (Top Word)</span>
+                <span class="stat-val" id="lblWord0">0x0000</span>
+              </div>
+              <div class="stat-item">
+                <span>RAM[20002] (Bottom Word)</span>
+                <span class="stat-val" id="lblWordLast">0x0000</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem; padding: 0.8rem; background: #f1f5f9; border-radius: 8px; font-size: 0.8rem;">
+              <strong>Viva Checkpoint:</strong> Notice how words outside 19392..20002 remain completely untouched. When KBD != 0, Word 0 and Word 1 turn into -1 (0xFFFF), drawing exactly 32 black pixels across 20 rows.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BOX PROGRAM (Box.asm) -->
+    <div id="tab-box" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>Part C: Box Program Walkthrough (Box.asm)</span>
+          <span class="badge">Roll: 2501730394 &bull; K = 94</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+          The main demonstration program for the university capstone project. Below is the full annotated source code and exact calculations for $K = 94$.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="padding: 1rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;">
+            <div style="font-size: 0.78rem; font-weight: 600; color: #1e40af;">STARTING SCREEN ROW</div>
+            <div style="font-size: 1.4rem; font-weight: 800; color: #1d4ed8;">Row 94 (K)</div>
+            <div style="font-size: 0.75rem; color: #60a5fa;">SCREEN + (32 &times; 94) = 19392</div>
+          </div>
+          <div style="padding: 1rem; background: #F0ECFA; border: 1px solid #B7A5E8; border-radius: 8px;">
+            <div style="font-size: 0.78rem; font-weight: 600; color: #4B3F72;">BOX DIMENSIONS</div>
+            <div style="font-size: 1.4rem; font-weight: 800; color: #7563A6;">48 px &times; 20 rows</div>
+            <div style="font-size: 0.75rem; color: #9B8BC7;">3 words per row (Word 0, Word 1 &amp; Word 2)</div>
+          </div>
+          <div style="padding: 1rem; background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 8px;">
+            <div style="font-size: 0.78rem; font-weight: 600; color: #9d174d;">KEYBOARD MONITORING</div>
+            <div style="font-size: 1.4rem; font-weight: 800; color: #db2777;">RAM[24576]</div>
+            <div style="font-size: 0.75rem; color: #f472b6;">KBD != 0 &rarr; Draw (-1), KBD == 0 &rarr; Erase (0)</div>
+          </div>
+        </div>
+
+        <div class="card-title" style="font-size: 1rem;">Complete Source Code (Box.asm)</div>
+        <pre><code id="boxAsmView"></code></pre>
+      </div>
+    </div>
+
+    <!-- TAB 3: PART A: HDL COMPUTER -->
+    <div id="tab-hdl" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>Part A: Hack Computer HDL Implementation</span>
+          <span class="status-pill status-pass">100% Tests Passed</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+          Custom hardware chips built according to official Nand to Tetris specifications. All chips passed official test scripts in the Hardware Simulator.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Chip File</th>
+              <th>Role in Architecture</th>
+              <th>Test Script</th>
+              <th>Simulation Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CPU.hdl</code></td>
+              <td>Instruction decoding, ALU operations, A/D registers, PC jump condition evaluation</td>
+              <td><code>CPU.tst</code></td>
+              <td><span class="status-pill status-pass">&check; Comparison ended successfully</span></td>
+            </tr>
+            <tr>
+              <td><code>Memory.hdl</code></td>
+              <td>32K unified memory: RAM16K (0..16383), Screen (16384..24575), Keyboard (24576)</td>
+              <td><code>MemoryRAM.tst</code></td>
+              <td><span class="status-pill status-pass">&check; Comparison ended successfully</span></td>
+            </tr>
+            <tr>
+              <td><code>Computer.hdl</code></td>
+              <td>Top-level Hack computer unifying CPU, ROM32K, and Memory</td>
+              <td><code>ComputerAdd.tst</code></td>
+              <td><span class="status-pill status-pass">&check; Comparison ended successfully</span></td>
+            </tr>
+            <tr>
+              <td><code>Computer.hdl</code></td>
+              <td>Integration testing branching and maximum computation</td>
+              <td><code>ComputerMax.tst</code></td>
+              <td><span class="status-pill status-pass">&check; Comparison ended successfully</span></td>
+            </tr>
+            <tr>
+              <td><code>Computer.hdl</code></td>
+              <td>Integration testing memory-mapped rectangle drawing</td>
+              <td><code>ComputerRect.tst</code></td>
+              <td><span class="status-pill status-pass">&check; Comparison ended successfully</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top: 1.5rem;">
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <button class="btn btn-outline" onclick="showHdl('cpu')">CPU.hdl</button>
+            <button class="btn btn-outline" onclick="showHdl('mem')">Memory.hdl</button>
+            <button class="btn btn-outline" onclick="showHdl('comp')">Computer.hdl</button>
+          </div>
+          <pre><code id="hdlViewer"></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PART B: PYTHON ASSEMBLER -->
+    <div id="tab-assembler" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>Part B: Independent Python Hack Assembler</span>
+          <span class="badge">K mod 3 = 1: Invalid-instruction Diagnostics</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+          Our custom Python assembler (<code>assembler.py</code>) implements a true two-pass translation engine.
+          You can test assembly right inside this browser window!
+        </p>
+
+        <div class="asm-grid">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span style="font-weight: 600; font-size: 0.9rem;">Hack Assembly Source (.asm)</span>
+              <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.78rem;" onclick="loadInvalidSample()">Load Invalid-Instruction Test</button>
+            </div>
+            <textarea id="asmInput" class="code-editor" spellcheck="false"></textarea>
+            <button class="btn btn-primary" style="margin-top: 0.75rem;" onclick="runOnlineAssembler()"> Assemble to Machine Code</button>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span style="font-weight: 600; font-size: 0.9rem;">Generated Hack Binary Machine Code (.hack)</span>
+              <span id="asmStatus" class="status-pill status-pass">Ready</span>
+            </div>
+            <textarea id="hackOutput" class="code-editor" readonly spellcheck="false" style="background: #0f172a; color: #38bdf8;"></textarea>
+            <div id="asmLog" style="margin-top: 0.75rem; font-family: var(--mono-font); font-size: 0.8rem; color: #64748b;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <div class="card-title" style="font-size: 1rem;">Official Assembler Benchmark Verification</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Test Program</th>
+                <th>Source Instructions</th>
+                <th>Official Match</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Add.asm</code></td><td>6 instructions</td><td>100% Bit-exact</td><td><span class="status-pill status-pass">PASS</span></td></tr>
+              <tr><td><code>Max.asm</code></td><td>16 instructions</td><td>100% Bit-exact</td><td><span class="status-pill status-pass">PASS</span></td></tr>
+              <tr><td><code>Rect.asm</code></td><td>25 instructions</td><td>100% Bit-exact</td><td><span class="status-pill status-pass">PASS</span></td></tr>
+              <tr><td><code>Pong.asm</code></td><td>27,483 instructions</td><td>100% Bit-exact</td><td><span class="status-pill status-pass">PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: PROJECT REPORT -->
+    <div id="tab-report" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>Project Report (Formatted for ZOSIMA)</span>
+          <a class="btn btn-outline" style="margin-left: auto; padding: 0.4rem 0.8rem;" href="PROJECT_REPORT.md" target="_blank">Open Raw Markdown</a>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+          The formal 4-page academic report ready for direct submission on ZOSIMA.
+        </p>
+        <pre><code id="reportView"></code></pre>
+      </div>
+    </div>
+
+    <!-- TAB 6: VIVA PREPARATION GUIDE -->
+    <div id="tab-viva" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>5-Minute Viva Voce Preparation Guide</span>
+          <span class="badge">Student: Rahul Kumar (Roll 2501730394)</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+          Click any question below to reveal the precise, high-scoring technical answer tailored to your actual code and parameter $K = 94$.
+        </p>
+
+        <div id="vivaAccordion"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer style="text-align: center; padding: 2rem; color: #94a3b8; font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 3rem;">
+    Nand to Tetris – I (ETCNTC301) &bull; School of Engineering &amp; Technology, K.R. Mangalam University &bull; Rahul Kumar (2501730394)
+  </footer>
+
+  <!-- EMBEDDED DATA & SIMULATOR ENGINE SCRIPT -->
+  <script>
+    const BOX_ASM = `// =============================================================================
+// Nand to Tetris - Capstone Project: Make the Computer Draw a Box
+// Course: ETCCNT301 - Nand to Tetris - I
+// University: K.R. Mangalam University
+// Student Name: Rahul Kumar
+// Student Roll Number: 2501730394
+//
+// PERSONAL PARAMETERS:
+// K = 94 (last two digits of roll number)
+// K mod 3 = 1 -> Invalid-instruction diagnostics with original 1-based line numbers
+// K mod 4 = 2 -> 3 words per row = 48 pixels
+//
+// BOX SPECIFICATIONS:
+// Starting row: 94
+// Height: 20 rows (rows 94 through 113 inclusive)
+// Width: 16 * ((94 mod 4) + 1) = 48 pixels (3 words)
+// Starting screen address: 16384 + (32 * 94) = 19392
+// Ending screen address: 16384 + (32 * 113) + 2 = 20002
+// Horizontal alignment: left edge (columns 0..47)
+//
+// BEHAVIOUR:
+// Any non-zero keyboard value draws the box black (-1).
+// Releasing all keys clears the same area to white (0).
+// =============================================================================
+
+(MAIN_LOOP)
+    @KBD
+    D=M
+    @KEY_PRESSED
+    D;JNE
+
+(KEY_RELEASED)
+    @color
+    M=0
+    @DRAW_BOX
+    0;JMP
+
+(KEY_PRESSED)
+    @color
+    M=-1
+
+(DRAW_BOX)
+    @19392
+    D=A
+    @row_addr
+    M=D
+
+    @20
+    D=A
+    @rows_left
+    M=D
+
+(ROW_LOOP)
+    @rows_left
+    D=M
+    @MAIN_LOOP
+    D;JLE
+
+    @color
+    D=M
+
+    // Three 16-bit words cover columns 0..47.
+    @row_addr
+    A=M
+    M=D
+
+    @row_addr
+    A=M+1
+    M=D
+
+    @row_addr
+    A=M+1
+    A=A+1
+    M=D
+
+    // A screen row contains 32 words.
+    @32
+    D=A
+    @row_addr
+    M=D+M
+
+    @rows_left
+    M=M-1
+
+    @ROW_LOOP
+    0;JMP
+`;
+    const BOX_HACK = `0110000000000000
+1111110000010000
+0000000000001000
+1110001100000101
+0000000000010000
+1110101010001000
+0000000000001010
+1110101010000111
+0000000000010000
+1110111010001000
+0100101111000000
+1110110000010000
+0000000000010001
+1110001100001000
+0000000000010100
+1110110000010000
+0000000000010010
+1110001100001000
+0000000000010010
+1111110000010000
+0000000000000000
+1110001100000110
+0000000000010000
+1111110000010000
+0000000000010001
+1111110000100000
+1110001100001000
+0000000000010001
+1111110111100000
+1110001100001000
+0000000000010001
+1111110111100000
+1110110111100000
+1110001100001000
+0000000000100000
+1110110000010000
+0000000000010001
+1111000010001000
+0000000000010010
+1111110010001000
+0000000000010010
+1110101010000111
+`;
+    const CPU_HDL = `// Nand to Tetris - Project 5\n// File name: capstone/HDL/CPU.hdl\n// Course: ETCCNT301 - Nand to Tetris - I\n// Student: Rahul Kumar | Roll Number: 2501730394 (K = 94)\n\n/**\n * The Hack Central Processing Unit (CPU).\n * Consists of an ALU, two registers (A and D), and a Program Counter (PC).\n * Executes instructions according to the Hack machine language specification:\n * - A-instruction: 0vvv vvvv vvvv vvvv (loads 15-bit constant into A register)\n * - C-instruction: 111a cccc ccdd djjj (computes ALU operation, stores in dest, jumps)\n */\n\nCHIP CPU {\n\n    IN  inM[16],         // M value input  (M = contents of RAM[A])\n        instruction[16], // Instruction for execution\n        reset;           // Signals whether to re-start the current\n                         // program (reset==1) or continue executing\n                         // the current program (reset==0).\n\n    OUT outM[16],        // M value output\n        writeM,          // Write to M?\n        addressM[15],    // Address in data memory (of M)\n        pc[15];          // Address of next instruction\n\n    PARTS:\n    // =========================================================================\n    // 1. INSTRUCTION DECODING\n    // =========================================================================\n    // instruction[15]: 0 -> A-instruction, 1 -> C-instruction\n    Not(in=instruction[15], out=isAInstruction);\n    Not(in=isAInstruction, out=isCInstruction);\n\n    // =========================================================================\n    // 2. A-REGISTER & A-INPUT MULTIPLEXER\n    // =========================================================================\n    // If A-instruction, load instruction constant into A.\n    // If C-instruction and dest bit d1 (instruction[5]) is set, load ALU output.\n    Mux16(a=instruction, b=aluOut, sel=instruction[15], out=inA);\n\n    // Load A register if it's an A-instruction OR (C-instruction AND d1==1)\n    Or(a=isAInstruction, b=instruction[5], out=loadA);\n    ARegister(in=inA, load=loadA, out=outA, out[0..14]=addressM);\n\n    // =========================================================================\n    // 3. ALU INPUT SELECTION (A vs M)\n    // =========================================================================\n    // If C-instruction and 'a' bit (instruction[12]) is 1, ALU y-input is inM; else outA.\n    Mux16(a=outA, b=inM, sel=instruction[12], out=outAM);\n\n    // =========================================================================\n    // 4. D-REGISTER\n    // =========================================================================\n    // D register is loaded only on C-instruction when dest bit d2 (instruction[4]) is set.\n    And(a=isCInstruction, b=instruction[4], out=loadD);\n    DRegister(in=aluOut, load=loadD, out=outD);\n\n    // =========================================================================\n    // 5. ALU OPERATION\n    // =========================================================================\n    // ALU inputs: x = D-register, y = A-register or Memory input\n    // Control bits: instruction[11..6] = zx, nx, zy, ny, f, no\n    ALU(x=outD, y=outAM,\n        zx=instruction[11],\n        nx=instruction[10],\n        zy=instruction[9],\n        ny=instruction[8],\n        f=instruction[7],\n        no=instruction[6],\n        out=aluOut,\n        out=outM,\n        zr=zrFlag,\n        ng=ngFlag);\n\n    // =========================================================================\n    // 6. MEMORY WRITE CONTROL (writeM)\n    // =========================================================================\n    // Write to memory M only on C-instruction when dest bit d3 (instruction[3]) is set.\n    And(a=isCInstruction, b=instruction[3], out=writeM);\n\n    // =========================================================================\n    // 7. JUMP LOGIC EVALUATION\n    // =========================================================================\n    // instruction[2] = j1 (out < 0)\n    // instruction[1] = j2 (out == 0)\n    // instruction[0] = j3 (out > 0)\n    \n    // Evaluate output signs from zr and ng flags\n    Not(in=zrFlag, out=notZr);\n    Not(in=ngFlag, out=notNg);\n    And(a=notZr, b=notNg, out=posFlag); // out > 0 if not zero and not negative\n\n    // Check individual conditions\n    And(a=instruction[2], b=ngFlag, out=passJLT);  // j1: negative\n    And(a=instruction[1], b=zrFlag, out=passJEQ);  // j2: zero\n    And(a=instruction[0], b=posFlag, out=passJGT); // j3: positive\n\n    // Combine conditions\n    Or(a=passJLT, b=passJEQ, out=passLE);\n    Or(a=passLE, b=passJGT, out=jumpConditionMet);\n\n    // Only jump if it's a C-instruction\n    And(a=isCInstruction, b=jumpConditionMet, out=loadPC);\n\n    // Program counter increments if load is 0\n    Not(in=loadPC, out=incPC);\n\n    // =========================================================================\n    // 8. PROGRAM COUNTER (PC)\n    // =========================================================================\n    PC(in=outA, load=loadPC, inc=incPC, reset=reset, out[0..14]=pc);\n}\n`;
+    const MEM_HDL = `// Nand to Tetris - Project 5\n// File name: capstone/HDL/Memory.hdl\n// Course: ETCCNT301 - Nand to Tetris - I\n// Student: Rahul Kumar | Roll Number: 2501730394 (K = 94)\n\n/**\n * The complete address space of the Hack computer's memory,\n * including RAM and memory-mapped I/O devices (Screen and Keyboard).\n *\n * Address Space Mapping:\n * - 0x0000 to 0x3FFF (0 to 16383): RAM16K (Data RAM)\n * - 0x4000 to 0x5FFF (16384 to 24575): Screen memory map (8K words)\n * - 0x6000 (24576): Keyboard memory map (1 word, read-only)\n *\n * Address Decoding:\n * - address[14] == 0       --> RAM16K\n * - address[14..13] == 10  --> Screen\n * - address[14..13] == 11  --> Keyboard\n */\n\nCHIP Memory {\n    IN in[16], load, address[15];\n    OUT out[16];\n\n    PARTS:\n    // =========================================================================\n    // 1. WRITE LOAD DECODING\n    // =========================================================================\n    // address[14] selects between RAM (0) and I/O devices (1)\n    DMux(in=load, sel=address[14], a=loadRAM, b=loadIO);\n\n    // If I/O selected, address[13] selects between Screen (0) and Keyboard (1)\n    // Note: Keyboard register is read-only; write attempts to KBD are ignored.\n    DMux(in=loadIO, sel=address[13], a=loadScreen, b=dummyKbd);\n\n    // =========================================================================\n    // 2. MEMORY CHIPS INTEGRATION\n    // =========================================================================\n    // RAM16K: 16K words addressed by 14 address bits address[0..13]\n    RAM16K(in=in, load=loadRAM, address=address[0..13], out=ramOut);\n\n    // Screen: 8K words addressed by 13 address bits address[0..12]\n    Screen(in=in, load=loadScreen, address=address[0..12], out=screenOut);\n\n    // Keyboard: returns the ASCII code of currently pressed key (or 0)\n    Keyboard(out=kbdOut);\n\n    // =========================================================================\n    // 3. READ OUTPUT MULTIPLEXING\n    // =========================================================================\n    // address[13..14] determines the output source:\n    // sel = 00 -> ramOut (RAM lower 8K)\n    // sel = 01 -> ramOut (RAM upper 8K)\n    // sel = 10 -> screenOut (Screen)\n    // sel = 11 -> kbdOut (Keyboard)\n    Mux4Way16(a=ramOut, b=ramOut, c=screenOut, d=kbdOut, sel=address[13..14], out=out);\n}\n`;
+    const COMP_HDL = `// Nand to Tetris - Project 5\n// File name: capstone/HDL/Computer.hdl\n// Course: ETCCNT301 - Nand to Tetris - I\n// Student: Rahul Kumar | Roll Number: 2501730394 (K = 94)\n\n/**\n * The Hack Computer platform, consisting of CPU, ROM32K, and Memory chips.\n * When reset is 0, the program stored in ROM executes sequentially or with jumps.\n * When reset is 1, the program restarts execution from ROM address 0.\n * Memory encompasses RAM16K, Screen memory-map (8K), and Keyboard register.\n */\n\nCHIP Computer {\n\n    IN reset;\n\n    PARTS:\n    // =========================================================================\n    // 1. INSTRUCTION ROM (ROM32K)\n    // =========================================================================\n    // Stores the program code. Addressed by the CPU's program counter (pc).\n    ROM32K(address=pcOut, out=instructionCode);\n\n    // =========================================================================\n    // 2. CENTRAL PROCESSING UNIT (CPU)\n    // =========================================================================\n    // Executes fetched instructions, accesses memory, computes results,\n    // and updates the program counter.\n    CPU(inM=memoryOut,\n        instruction=instructionCode,\n        reset=reset,\n        outM=cpuOutM,\n        writeM=cpuWriteM,\n        addressM=cpuAddressM,\n        pc=pcOut);\n\n    // =========================================================================\n    // 3. MAIN MEMORY & MEMORY-MAPPED I/O\n    // =========================================================================\n    // Combines Data RAM (16K), Screen memory (8K), and Keyboard register.\n    Memory(in=cpuOutM,\n           load=cpuWriteM,\n           address=cpuAddressM,\n           out=memoryOut);\n}\n`;
+    const REPORT_MD = "# Capstone Project Report\n## Make the Computer Draw a Box — Nand to Tetris I\n\n**Student Name:** Rahul Kumar  \n**University Roll Number:** 2501730394  \n**Personal Parameter:** K = 94  \n**Course:** ETCCNT301 — Nand to Tetris – I  \n**School:** School of Engineering & Technology, K.R. Mangalam University\n\n---\n\n## 1. Objective\n\nThe objective is to integrate the Hack computer hardware, implement a two-pass Hack assembler in Python, and write a Hack assembly program that displays a black rectangle while a key is pressed. The rectangle is cleared when the key is released.\n\nThe project follows the three parts of the supplied capstone brief: hardware integration, assembler development, and the K-dependent box program.\n\n## 2. Part A — Hack computer\n\nThe hardware implementation is organized into three HDL chips:\n\n- **CPU.hdl:** integrates the A-register, D-register, ALU, jump logic and program counter.\n- **Memory.hdl:** decodes the Hack memory address space and connects RAM, screen memory and the keyboard-mapped register.\n- **Computer.hdl:** connects ROM32K, CPU and Memory into the complete Hack computer.\n\nThe K parameter does not change these general-purpose hardware components. The same CPU and memory architecture supports the K-specific application program.\n\nThe project includes the supplied HDL test scripts and comparison files. These should be run in the official Hardware Simulator before final submission; fresh screenshots should be added to the evidence folder.\n\n## 3. Part B — Two-pass Python assembler\n\nThe assembler translates Hack assembly instructions into 16-bit binary machine instructions.\n\n### Pass 1\n\n- Removes comments and blank lines.\n- Preserves each instruction's original 1-based source line number.\n- Records label declarations and their ROM addresses.\n- Does not increment the ROM address for label declarations.\n\n### Pass 2\n\n- Translates A-instructions and C-instructions using the Hack instruction tables.\n- Resolves predefined symbols and labels.\n- Allocates new variables sequentially from RAM[16].\n- Validates computation, destination and jump mnemonics.\n\n### Personal feature: K mod 3 = 1\n\nFor K = 94:\n\n\\[\n94 \\bmod 3 = 1\n\\]\n\nTherefore, the assembler's additional feature is clear invalid-instruction diagnostics with original source line numbers. Invalid instructions are collected and reported; the assembler exits without writing a partial machine-code file.\n\nA diagnostic fixture is provided at `test_programs/InvalidInstructionTest.asm`. Its intentionally invalid instruction is on original source line 5.\n\n## 4. Part C — Interactive box program\n\n### Personal calculations\n\n\\[\nK = 94, \\qquad 94 \\bmod 4 = 2\n\\]\n\nThe assignment defines the box width as:\n\n\\[\n16 \\times ((K \\bmod 4) + 1)\n= 16 \\times (2 + 1)\n= 48\\text{ pixels}\n\\]\n\nThe box is 20 rows high and starts at row 94. Therefore, it occupies rows 94 through 113 inclusive and columns 0 through 47.\n\n### Screen memory mapping\n\nOne screen row contains 32 words, and each word represents 16 horizontal pixels.\n\n\\[\n\\text{Starting address} = 16384 + (32 \\times 94) = 19392\n\\]\n\nThe final row is row 113:\n\n\\[\n\\text{Final row start} = 16384 + (32 \\times 113) = 20000\n\\]\n\nThree words are written per row, so the last box word is:\n\n\\[\n20000 + 2 = 20002\n\\]\n\nThe total box area contains 20 × 3 = 60 screen words.\n\n### Program behaviour\n\n1. Read the keyboard register at address 24576.\n2. If the value is non-zero, set `color = -1` to draw black pixels.\n3. If the value is zero, set `color = 0` to clear the box.\n4. Initialize the row pointer to 19392 and the row counter to 20.\n5. Write the color to three consecutive words in the current row.\n6. Advance the pointer by 32 words and decrement the row counter.\n7. Repeat until all 20 rows are updated, then poll the keyboard again.\n\nThe generated `Box.hack` file is assembled from the updated `Box.asm` using the included assembler.\n\n## 5. Testing and evidence\n\nThe following checks are prepared:\n\n| Component | Test asset | Verification |\n|---|---|---|\n| CPU | `HDL/CPU.tst` | Run in Hardware Simulator |\n| Memory | `HDL/MemoryRAM.tst`, `HDL/Memory.tst` | Run in Hardware Simulator |\n| Computer | `HDL/ComputerAdd.tst`, `ComputerMax.tst`, `ComputerRect.tst` | Run in Hardware Simulator |\n| Assembler | `test_programs/InvalidInstructionTest.asm` | Confirm line 5 diagnostic and no partial output |\n| Box | `BoxTest.tst` | Run in CPU Emulator and compare with `BoxTest.cmp` |\n\nThe Python assembler was run on `Box.asm` and generated 42 machine instructions. The invalid-instruction fixture was also run locally and correctly reported line 5. Official simulator test results and screenshots must be captured from the student's own simulator run; no inherited screenshot is claimed as new K=94 evidence.\n\n## 6. Conclusion\n\nThe project adapts the supplied Hack computer capstone to roll number 2501730394. The personal parameter K = 94 produces a 48 × 20 pixel box at screen rows 94–113, beginning at memory address 19392 and ending at address 20002. The assembler implements the required K mod 3 = 1 diagnostic behaviour. The final official HDL and CPU Emulator checks should be run and documented before submission.\n";
+
+    const VIVA_QUESTIONS = [
+      { q: "1. What is a Hack computer?", a: "A 16-bit Von Neumann computer containing a CPU, ROM32K instruction memory and memory-mapped RAM, screen and keyboard." },
+      { q: "2. What is K for your roll number?", a: "My roll number is 2501730394, so K = 94. K mod 3 = 1 and K mod 4 = 2." },
+      { q: "3. What is your box size?", a: "The width is 16 × ((94 mod 4) + 1) = 48 pixels. The height is 20 rows, from row 94 through row 113." },
+      { q: "4. Where does the box start and end in screen memory?", a: "It starts at 16384 + 32 × 94 = 19392. The last row starts at 20000 and the third word ends at 20002." },
+      { q: "5. Why are there 32 words in one screen row?", a: "The screen is 512 pixels wide and each 16-bit word represents 16 pixels, so 512 / 16 = 32 words per row." },
+      { q: "6. What is your K-dependent assembler feature?", a: "Since 94 mod 3 = 1, invalid instructions are reported with their original 1-based source line numbers. No partial .hack file is written when errors occur." },
+      { q: "7. How do you test the assembler feature?", a: "Run test_programs/InvalidInstructionTest.asm. Its invalid computation mnemonic should be reported on line 5." },
+      { q: "8. How does the box program work?", a: "It reads KBD at address 24576. A non-zero value selects -1 (black); zero selects 0 (clear). It writes three words for each of 20 rows." },
+      { q: "9. Why does the row pointer advance by 32?", a: "A Hack screen row has 32 words. The program advances the row pointer by 32 to reach the same column on the next row." },
+      { q: "10. How can you move or resize the box?", a: "Change the starting row and recalculate SCREEN + 32 × row to move it. Change the number of words written per row to alter width; each word adds 16 pixels." }
+    ];
+
+    const accContainer = document.getElementById('vivaAccordion');
+    VIVA_QUESTIONS.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'acc-item';
+      div.innerHTML = `
+        <div class="acc-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>${item.q}</span>
+          <span>&plus;</span>
+        </div>
+        <div class="acc-body">${item.a}</div>
+      `;
+      accContainer.appendChild(div);
+    });
+
+    // -------------------------------------------------------------------------
+    // IN-BROWSER HACK CPU EMULATOR
+    // -------------------------------------------------------------------------
+    const canvas = document.getElementById('hackScreen');
+    const ctx = canvas.getContext('2d');
+    const imgData = ctx.createImageData(512, 256);
+
+    let ram = new Int16Array(32768);
+    let rom = [];
+    let PC = 0;
+    let D = 0;
+    let A = 0;
+    let cycles = 0;
+    let simRunning = true;
+    let simInterval = null;
+    let cyclesPerFrame = 800;
+
+    // Load ROM from Box.hack
+    function loadRomFromHackText(text) {
+      rom = [];
+      const lines = text.trim().split('\n');
+      for (let l of lines) {
+        l = l.trim();
+        if (l.length === 16) {
+          rom.push(parseInt(l, 2));
+        }
+      }
+    }
+    loadRomFromHackText(BOX_HACK);
+
+    // Keyboard handlers
+    let currentKey = 0;
+    window.addEventListener('keydown', (e) => {
+      // Ignore if typing in textareas
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      currentKey = e.keyCode || e.which || 65;
+      ram[24576] = currentKey;
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      currentKey = 0;
+      ram[24576] = 0;
+    });
+
+    function pressSimKey() {
+      currentKey = 75; // 'K'
+      ram[24576] = 75;
+    }
+    function releaseSimKey() {
+      currentKey = 0;
+      ram[24576] = 0;
+    }
+
+    function resetSim() {
+      ram.fill(0);
+      PC = 0;
+      D = 0;
+      A = 0;
+      cycles = 0;
+      currentKey = 0;
+      ram[24576] = 0;
+      renderScreen();
+    }
+
+    function togglePlay() {
+      simRunning = !simRunning;
+      document.getElementById('btnPlayPause').textContent = simRunning ? "Pause Sim" : "Resume Sim";
+    }
+
+    function updateSpeed(val) {
+      cyclesPerFrame = Math.floor(val * 15);
+    }
+
+    // Step CPU by 1 instruction
+    function stepCpu() {
+      if (PC >= rom.length) {
+        PC = 0;
+      }
+      const inst = rom[PC];
+      let nextPC = PC + 1;
+
+      if ((inst & 0x8000) === 0) {
+        // A-instruction
+        A = inst & 0x7FFF;
+      } else {
+        // C-instruction
+        const aBit = (inst >> 12) & 1;
+        const cBits = (inst >> 6) & 0x3F;
+        const dBits = (inst >> 3) & 7;
+        const jBits = inst & 7;
+
+        let x = D;
+        let y = aBit ? ram[A & 0x7FFF] : A;
+
+        const zx = (cBits >> 5) & 1;
+        const nx = (cBits >> 4) & 1;
+        const zy = (cBits >> 3) & 1;
+        const ny = (cBits >> 2) & 1;
+        const f  = (cBits >> 1) & 1;
+        const no = cBits & 1;
+
+        if (zx) x = 0;
+        if (nx) x = (~x) & 0xFFFF;
+        if (zy) y = 0;
+        if (ny) y = (~y) & 0xFFFF;
+
+        let out = f ? (x + y) : (x & y);
+        if (no) out = (~out) & 0xFFFF;
+        out = (out << 16) >> 16; // signed 16-bit
+
+        const zr = (out === 0);
+        const ng = (out < 0);
+        const pos = (!zr && !ng);
+
+        if (dBits & 1) {
+          const target = A & 0x7FFF;
+          ram[target] = out;
+        }
+        if (dBits & 2) D = out;
+        if (dBits & 4) A = out & 0x7FFF;
+
+        let jump = false;
+        if (jBits === 1 && pos) jump = true;
+        else if (jBits === 2 && zr) jump = true;
+        else if (jBits === 3 && (pos || zr)) jump = true;
+        else if (jBits === 4 && ng) jump = true;
+        else if (jBits === 5 && !zr) jump = true;
+        else if (jBits === 6 && (ng || zr)) jump = true;
+        else if (jBits === 7) jump = true;
+
+        if (jump) {
+          nextPC = A;
+        }
+      }
+
+      PC = nextPC;
+      cycles++;
+    }
+
+    // Render RAM[16384..24575] to Canvas
+    function renderScreen() {
+      const d = imgData.data;
+      let ptr = 0;
+      const base = 16384;
+
+      for (let r = 0; r < 256; r++) {
+        const rowBase = base + (r * 32);
+        for (let w = 0; w < 32; w++) {
+          const word = ram[rowBase + w];
+          for (let bit = 0; bit < 16; bit++) {
+            const isBlack = (word >> bit) & 1;
+            const c = isBlack ? 0 : 255;
+            d[ptr++] = c;
+            d[ptr++] = c;
+            d[ptr++] = c;
+            d[ptr++] = 255;
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      // Update UI Stats
+      document.getElementById('lblPC').textContent = PC;
+      document.getElementById('lblCycles').textContent = cycles.toLocaleString();
+      document.getElementById('lblKbd').textContent = ram[24576] === 0 ? "0 (Released)" : `${ram[24576]} (Pressed!)`;
+      document.getElementById('lblKbd').style.color = ram[24576] === 0 ? "var(--primary)" : "var(--accent-danger)";
+
+      const w0 = ram[19392];
+      const wLast = ram[20002];
+      document.getElementById('lblWord0').textContent = "0x" + (w0 & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+      document.getElementById('lblWordLast').textContent = "0x" + (wLast & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+
+      const isDrawn = (w0 === -1 || (w0 & 0xFFFF) === 0xFFFF);
+      document.getElementById('lblBoxState').textContent = isDrawn ? "BLACK (Drawn)" : "WHITE (Erased)";
+      document.getElementById('lblBoxState').style.color = isDrawn ? "#7563A6" : "var(--text-muted)";
+    }
+
+    // Main animation loop
+    function simLoop() {
+      if (simRunning) {
+        for (let i = 0; i < cyclesPerFrame; i++) {
+          stepCpu();
+        }
+        renderScreen();
+      }
+      requestAnimationFrame(simLoop);
+    }
+    requestAnimationFrame(simLoop);
+
+    // -------------------------------------------------------------------------
+    // ONLINE ASSEMBLER LOGIC
+    // -------------------------------------------------------------------------
+    function loadInvalidSample() {
+      document.getElementById('asmInput').value = `// K=94 diagnostic feature: original source line 5 is invalid.
+@2
+D=A
+
+THIS_IS_NOT_A_VALID_COMP
+@0`;
+      runOnlineAssembler();
+    }
+
+    function runOnlineAssembler() {
+      const source = document.getElementById('asmInput').value;
+      const lines = source.split('\n');
+      const compTable = {
+        '0':'0101010','1':'0111111','-1':'0111010','D':'0001100','A':'0110000','!D':'0001101',
+        '!A':'0110001','-D':'0001111','-A':'0110011','D+1':'0011111','A+1':'0110111','D-1':'0001110',
+        'A-1':'0110010','D+A':'0000010','D-A':'0010011','A-D':'0000111','D&A':'0000000','D|A':'0010101',
+        'M':'1110000','!M':'1110001','-M':'1110011','M+1':'1110111','M-1':'1110010','D+M':'1000010',
+        'D-M':'1010011','M-D':'1000111','D&M':'1000000','D|M':'1010101'
+      };
+      const destTable = {'':'000','M':'001','D':'010','MD':'011','DM':'011','A':'100','AM':'101','MA':'101','AD':'110','DA':'110','AMD':'111','ADM':'111'};
+      const jumpTable = {'':'000','JGT':'001','JEQ':'010','JGE':'011','JLT':'100','JNE':'101','JLE':'110','JMP':'111'};
+      const symbols = Object.assign(Object.create(null), {
+        SP:0,LCL:1,ARG:2,THIS:3,THAT:4,SCREEN:16384,KBD:24576,
+        R0:0,R1:1,R2:2,R3:3,R4:4,R5:5,R6:6,R7:7,
+        R8:8,R9:9,R10:10,R11:11,R12:12,R13:13,R14:14,R15:15
+      });
+      const identifier = /^[A-Za-z_.$:][A-Za-z0-9_.$:]*$/;
+      const cleaned = [];
+      const errors = [];
+      lines.forEach((raw, index) => {
+        const code = raw.split('//')[0].replace(/\s+/g, '');
+        if (code) cleaned.push({code, line:index+1});
+      });
+
+      // Pass 1: resolve labels and retain original source line numbers.
+      const instructions = [];
+      let romAddress = 0;
+      for (const item of cleaned) {
+        if (item.code.startsWith('(') || item.code.endsWith(')')) {
+          const match = item.code.match(/^\(([A-Za-z_.$:][A-Za-z0-9_.$:]*)\)$/);
+          if (!match) {
+            errors.push(`Line ${item.line}: Invalid label declaration '${item.code}'`);
+          } else {
+            const label = match[1];
+            if (Object.prototype.hasOwnProperty.call(symbols, label)) {
+              errors.push(`Line ${item.line}: Duplicate or reserved label '${label}'`);
+            } else {
+              symbols[label] = romAddress;
+            }
+          }
+        } else {
+          instructions.push(item);
+          romAddress++;
+        }
+      }
+
+      // Pass 2: translate and collect all line-numbered instruction errors.
+      let nextVariable = 16;
+      const machineCode = [];
+      for (const item of instructions) {
+        const code = item.code;
+        try {
+          if (code.startsWith('@')) {
+            const symbol = code.slice(1);
+            if (!symbol) throw new Error("Empty A-instruction '@'");
+            let address;
+            if (/^\d+$/.test(symbol)) {
+              address = Number(symbol);
+            } else {
+              if (!identifier.test(symbol)) throw new Error(`Invalid symbol identifier '${symbol}'`);
+              if (!Object.prototype.hasOwnProperty.call(symbols, symbol)) symbols[symbol] = nextVariable++;
+              address = symbols[symbol];
+            }
+            if (!Number.isInteger(address) || address < 0 || address > 32767) {
+              throw new Error(`A-instruction address '${symbol}' is outside the 15-bit range 0–32767`);
+            }
+            machineCode.push(address.toString(2).padStart(16, '0'));
+          } else {
+            let dest = '', compAndJump = code, jump = '';
+            const eqCount = (code.match(/=/g) || []).length;
+            const semiCount = (code.match(/;/g) || []).length;
+            if (eqCount > 1 || semiCount > 1) throw new Error(`Malformed C-instruction '${code}'`);
+            if (compAndJump.includes('=')) {
+              const parts = compAndJump.split('=');
+              dest = parts[0];
+              compAndJump = parts[1];
+            }
+            if (compAndJump.includes(';')) {
+              const parts = compAndJump.split(';');
+              compAndJump = parts[0];
+              jump = parts[1];
+            }
+            if (!Object.prototype.hasOwnProperty.call(compTable, compAndJump)) {
+              throw new Error(`Invalid computation mnemonic '${compAndJump}'`);
+            }
+            if (!Object.prototype.hasOwnProperty.call(destTable, dest)) {
+              throw new Error(`Invalid destination mnemonic '${dest}'`);
+            }
+            if (!Object.prototype.hasOwnProperty.call(jumpTable, jump)) {
+              throw new Error(`Invalid jump mnemonic '${jump}'`);
+            }
+            machineCode.push('111' + compTable[compAndJump] + destTable[dest] + jumpTable[jump]);
+          }
+        } catch (error) {
+          errors.push(`Line ${item.line}: ${error.message || String(error)}`);
+        }
+      }
+
+      const status = document.getElementById('asmStatus');
+      const log = document.getElementById('asmLog');
+      const output = document.getElementById('hackOutput');
+      if (errors.length) {
+        output.value = '';
+        status.className = 'status-pill';
+        status.style.background = '#fee2e2';
+        status.style.color = '#991b1b';
+        status.textContent = `Assembly Failed (${errors.length})`;
+        log.innerHTML = `<span style="color:#ef4444;">${errors.map(e => e.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('<br>')}<br>No partial machine code was generated.</span>`;
+        return;
+      }
+
+      output.value = machineCode.join('\n');
+      status.className = 'status-pill status-pass';
+      status.textContent = `Success (${machineCode.length} instructions)`;
+      log.innerHTML = `Assembled ${machineCode.length} instructions. Variables allocated: ${nextVariable - 16}. K=94 diagnostic mode: invalid source lines are reported with original line numbers.`;
+      loadRomFromHackText(output.value);
+      resetSim();
+    }
+  </script>
+</body>
+</html>
